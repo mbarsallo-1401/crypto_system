@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cifrado - Criptografía</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    }
+
+    .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+    }
+
+    header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    min-height: 200px;
+    }
+
+    .logo-left {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 120px;
+    height: auto;
+    }
+
+    .logo-right {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 120px;
+    height: auto;
+    }
+
+    .header-content {
+    max-width: 700px;
+    margin: 0 auto;
+    padding-top: 10px;
+    }
+
+    header h1 {
+    font-size: 2.2em;
+    margin-bottom: 5px;
+    }
+
+    header h2 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+    font-weight: 500;
+    }
+
+    header h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    font-weight: 400;
+    }
+
+    header h4 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    font-weight: 400;
+    color: #f0f0f0;
+    }
+
+    header p {
+    font-size: 1em;
+    opacity: 0.9;
+    margin-bottom: 5px;
+    }
+
+    header .facilitador {
+    font-size: 0.95em;
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.95;
+    }
+
+    .main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+    }
+
+    .panel {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    }
+
+    .panel h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+    }
+
+    .form-group {
+    margin-bottom: 20px;
+    }
+
+    label {
+    display: block;
+    margin-bottom: 8px;
+    color: #495057;
+    font-weight: 600;
+    }
+
+    select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea {
+    resize: vertical;
+    min-height: 150px;
+    font-family: 'Courier New', monospace;
+    }
+
+    .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    }
+
+    button {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    }
+
+    .btn-encrypt {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    }
+
+    .btn-encrypt:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-decrypt {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    }
+
+    .btn-decrypt:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(245, 87, 108, 0.4);
+    }
+
+    .btn-clear {
+    background: #6c757d;
+    color: white;
+    }
+
+    .btn-clear:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    }
+
+    .info-section {
+    grid-column: 1 / -1;
+    background: #fff3cd;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #ffc107;
+    }
+
+    .info-section h3 {
+    color: #856404;
+    margin-bottom: 10px;
+    }
+
+    .info-section p {
+    color: #856404;
+    line-height: 1.6;
+    }
+
+    .documentation {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    }
+
+    .doc-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .doc-card h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    }
+
+    .doc-card p {
+    color: #495057;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    }
+
+    .doc-card ul {
+    margin-left: 20px;
+    color: #495057;
+    }
+
+    .doc-card li {
+    margin-bottom: 5px;
+    }
+
+    .alert {
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    display: none;
+    }
+
+    .alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    }
+
+    @media (max-width: 768px) {
+    .main-content {
+    grid-template-columns: 1fr;
+    }
+    .logo-left, .logo-right {
+    width: 70px;
+    }
+    header h1 {
+    font-size: 1.5em;
+    }
+    header h2, header h3, header h4 {
+    font-size: 1em;
+    }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <header>
+    <img src="{{ url_for('static', filename='logoutp.gif') }}" alt="Logo UTP" class="logo-left">
+    <img src="{{ url_for('static', filename='logocarrerautp.png') }}" alt="Logo Carrera" class="logo-right">
+    <div class="header-content">
+<h1>
+        Universidad Tecnológica de Panamá<br> </h1>
+  <h4> Facultad de Ingeniería de Sistemas Computacionales<br> 
+        Licenciatura en Cyberseguridad<br>
+        Criptografía - Proyecto Final<br>
+        Criptografía Clásica, Simétrica y Asimétrica<br>
+        Facilitador: Mgs. Eric Solis CISA, CRISC, CDPE<br> </h4>
+         
+
+
+
+     <h1> Sistema de Cifrado y Descifrado</h1>
+    </div>
+    </header>
+
+    <div class="main-content">
+    <div class="panel">
+    
+
+    <div class="form-group">
+    <label for="metodo">Método de Cifrado:</label>
+    <select id="metodo" onchange="actualizarInfo()">
+    <optgroup label="Cifrado Clásico">
+    <option value="cesar">Cifrado César</option>
+    <option value="vigenere">Cifrado Vigenère</option>
+    <option value="hill">Cifrado Hill</option>
+    </optgroup>
+    <optgroup label="Cifrado Simétrico">
+    <option value="des">DES (56 bits)</option>
+    <option value="3des">3DES (168 bits)</option>
+    <option value="aes">AES (256 bits)</option>
+    </optgroup>
+    <optgroup label="Cifrado Asimétrico">
+    <option value="rsa">RSA (2048 bits)</option>
+    </optgroup>
+    </select>
+    </div>
+
+    <div class="form-group">
+    <label for="texto">Texto a Cifrar/Descifrar:</label>
+    <textarea id="texto" placeholder="Ingrese el texto aquí..."></textarea>
+    </div>
+
+    <div class="form-group">
+    <label for="clave">Clave de Cifrado:</label>
+    <input type="text" id="clave" placeholder="Ingrese la clave">
+    <small id="claveInfo" style="color: #6c757d; margin-top: 5px; display: block;"></small>
+    </div>
+
+    <div class="button-group">
+    <button class="btn-encrypt" onclick="cifrar()">🔒 Cifrar</button>
+    <button class="btn-decrypt" onclick="descifrar()">🔓 Descifrar</button>
+    <button class="btn-clear" onclick="limpiar()">🗑️ Limpiar</button>
+    </div>
+
+    <div id="alert" class="alert"></div>
+    </div>
+
+    <div class="panel">
+    
+
+    <div class="form-group">
+    <label>Texto Resultante:</label>
+    <textarea id="resultado" readonly placeholder="El resultado aparecerá aquí..."></textarea>
+    </div>
+    </div>
+
+    <div class="info-section">
+    <h3 id="infoTitulo">ℹ️ Información del Método Seleccionado</h3>
+    <p id="infoDescripcion"></p>
+    </div>
+
+    <div class="documentation">
+    <h2 style="color: #667eea; margin-bottom: 20px; font-size: 2em;">📚 Documentación Técnica</h2>
+
+    <div class="doc-card">
+    <h4>🏛️ Cifrado César</h4>
+    <p><strong>Descripción:</strong> Es uno de los cifrados más antiguos y simples. Consiste en desplazar cada letra del alfabeto un número fijo de posiciones.</p>
+    <p><strong>Funcionamiento:</strong> Si la clave es 3, la letra 'A' se convierte en 'D', 'B' en 'E', etc.</p>
+    <p><strong>Seguridad:</strong> Muy débil, fácilmente descifrable por fuerza bruta (solo 25 posibles claves).</p>
+    <p><strong>Uso:</strong> Clave = número entero (ej: 3, 7, 13)</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>📜 Cifrado Vigenère</h4>
+    <p><strong>Descripción:</strong> Utiliza una palabra clave que se repite para cifrar el mensaje. Cada letra de la clave indica cuántas posiciones desplazar.</p>
+    <p><strong>Funcionamiento:</strong> Si la clave es "CLAVE", se usa un desplazamiento diferente para cada letra basado en la posición de las letras en "CLAVE".</p>
+    <p><strong>Seguridad:</strong> Más seguro que César, pero vulnerable a análisis de frecuencias.</p>
+    <p><strong>Uso:</strong> Clave = palabra o frase (ej: "SECRETO")</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>🔢 Cifrado Hill</h4>
+    <p><strong>Descripción:</strong> Usa álgebra lineal y matrices para cifrar bloques de texto.</p>
+    <p><strong>Funcionamiento:</strong> Multiplica vectores de texto por una matriz clave módulo 26.</p>
+    <p><strong>Seguridad:</strong> Resistente al análisis de frecuencias, pero vulnerable si se conoce texto plano.</p>
+    <p><strong>Uso:</strong> Clave = 4 números separados por comas para matriz 2x2 (ej: "3,3,2,5")</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>🔐 DES (Data Encryption Standard)</h4>
+    <p><strong>Descripción:</strong> Algoritmo de cifrado simétrico desarrollado en los años 70.</p>
+    <p><strong>Funcionamiento:</strong> Usa una clave de 56 bits efectivos y procesa datos en bloques de 64 bits mediante 16 rondas de permutaciones y sustituciones.</p>
+    <p><strong>Seguridad:</strong> Obsoleto, vulnerable a ataques de fuerza bruta modernos.</p>
+    <p><strong>Uso:</strong> Clave = cualquier texto (se deriva una clave de 56 bits)</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>🔐🔐🔐 3DES (Triple DES)</h4>
+    <p><strong>Descripción:</strong> Aplica el algoritmo DES tres veces consecutivas para aumentar la seguridad.</p>
+    <p><strong>Funcionamiento:</strong> Cifra, descifra y vuelve a cifrar con tres claves diferentes (o dos claves usadas dos veces).</p>
+    <p><strong>Seguridad:</strong> Más seguro que DES, pero lento y en desuso.</p>
+    <p><strong>Uso:</strong> Clave = cualquier texto (se deriva una clave de 168 bits)</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>🛡️ AES (Advanced Encryption Standard)</h4>
+    <p><strong>Descripción:</strong> Estándar actual de cifrado simétrico, adoptado por el gobierno de EE.UU. en 2001.</p>
+    <p><strong>Funcionamiento:</strong> Utiliza operaciones de sustitución y permutación en múltiples rondas (10, 12 o 14 según el tamaño de clave).</p>
+    <p><strong>Seguridad:</strong> Muy seguro, ampliamente usado en aplicaciones comerciales y gubernamentales.</p>
+    <p><strong>Tamaños de clave:</strong> 128, 192 o 256 bits (esta aplicación usa 256 bits)</p>
+    <p><strong>Uso:</strong> Clave = cualquier texto (se deriva una clave de 256 bits)</p>
+    </div>
+
+    <div class="doc-card">
+    <h4>🔑 RSA (Rivest-Shamir-Adleman)</h4>
+    <p><strong>Descripción:</strong> Algoritmo de cifrado asimétrico basado en la dificultad de factorizar números primos grandes.</p>
+    <p><strong>Funcionamiento:</strong> Usa un par de claves: una pública para cifrar y una privada para descifrar. Se basa en operaciones matemáticas con números primos.</p>
+    <p><strong>Seguridad:</strong> Muy seguro con claves de 2048 bits o más. Base de la infraestructura de clave pública (PKI).</p>
+    <p><strong>Aplicaciones:</strong> Firmas digitales, certificados SSL/TLS, correo cifrado.</p>
+    <p><strong>Uso:</strong> No requiere clave (se genera automáticamente un par de claves)</p>
+    <p><strong>Nota:</strong> El texto cifrado solo puede descifrarse en la misma sesión.</p>
+    </div>
+
+    <div class="doc-card" style="border-left-color: #28a745;">
+    <h4>📊 Comparación de Métodos</h4>
+    <ul>
+    <li><strong>Cifrado Clásico:</strong> Educativo, históricamente importante, inseguro para uso real.</li>
+    <li><strong>Cifrado Simétrico:</strong> Rápido, eficiente para grandes volúmenes, requiere compartir clave secreta.</li>
+    <li><strong>Cifrado Asimétrico:</strong> No requiere compartir clave secreta, más lento, ideal para intercambio inicial de claves.</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <script>
+    function actualizarInfo() {
+    const metodo = document.getElementById('metodo').value;
+    const infoDescripcion = document.getElementById('infoDescripcion');
+    const claveInfo = document.getElementById('claveInfo');
+
+    const infos = {
+    'cesar': {
+    desc: 'Cifrado César: Desplaza cada letra un número fijo de posiciones. Ingrese un número como clave (ej: 3).',
+    clave: 'Ingrese un número (ej: 3, 7, 13)'
+    },
+    'vigenere': {
+    desc: 'Cifrado Vigenère: Usa una palabra clave que se repite. Cada letra indica el desplazamiento.',
+    clave: 'Ingrese una palabra clave (ej: SECRETO)'
+    },
+    'hill': {
+    desc: 'Cifrado Hill: Usa álgebra matricial. Requiere 4 números para formar una matriz 2x2.',
+    clave: 'Ingrese 4 números separados por comas (ej: 3,3,2,5)'
+    },
+    'des': {
+    desc: 'DES: Cifrado simétrico de 56 bits. Obsoleto pero educativo. Procesa bloques de 64 bits.',
+    clave: 'Ingrese cualquier texto como clave'
+    },
+    '3des': {
+    desc: '3DES: Aplica DES tres veces para mayor seguridad. Usa claves de 168 bits efectivos.',
+    clave: 'Ingrese cualquier texto como clave'
+    },
+    'aes': {
+    desc: 'AES: Estándar moderno de cifrado simétrico. Usa clave de 256 bits. Muy seguro y eficiente.',
+    clave: 'Ingrese cualquier texto como clave'
+    },
+    'rsa': {
+    desc: 'RSA: Cifrado asimétrico de 2048 bits. Genera automáticamente par de claves pública/privada.',
+    clave: 'No se requiere clave (se genera automáticamente)'
+    }
+    };
+
+    infoDescripcion.textContent = infos[metodo].desc;
+    claveInfo.textContent = infos[metodo].clave;
+    }
+
+    async function cifrar() {
+    const texto = document.getElementById('texto').value;
+    const clave = document.getElementById('clave').value;
+    const metodo = document.getElementById('metodo').value;
+
+    if (!texto) {
+    mostrarAlerta('Por favor, ingrese un texto para cifrar', 'error');
+    return;
+    }
+
+    if (!clave && metodo !== 'rsa') {
+    mostrarAlerta('Por favor, ingrese una clave', 'error');
+    return;
+    }
+
+    try {
+    const response = await fetch('/cifrar', {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ texto, clave, metodo })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+    mostrarAlerta('Error: ' + data.error, 'error');
+    } else {
+    document.getElementById('resultado').value = data.resultado;
+    mostrarAlerta('✓ Texto cifrado exitosamente', 'success');
+    }
+    } catch (error) {
+    mostrarAlerta('Error de conexión: ' + error.message, 'error');
+    }
+    }
+
+    async function descifrar() {
+    const texto = document.getElementById('texto').value;
+    const clave = document.getElementById('clave').value;
+    const metodo = document.getElementById('metodo').value;
+
+    if (!texto) {
+    mostrarAlerta('Por favor, ingrese un texto para descifrar', 'error');
+    return;
+    }
+
+    if (!clave && metodo !== 'rsa') {
+    mostrarAlerta('Por favor, ingrese una clave', 'error');
+    return;
+    }
+
+    try {
+    const response = await fetch('/descifrar', {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ texto, clave, metodo })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+    mostrarAlerta('Error: ' + data.error, 'error');
+    } else {
+    document.getElementById('resultado').value = data.resultado;
+    mostrarAlerta('✓ Texto descifrado exitosamente', 'success');
+    }
+    } catch (error) {
+    mostrarAlerta('Error de conexión: ' + error.message, 'error');
+    }
+    }
+
+    function limpiar() {
+    document.getElementById('texto').value = '';
+    document.getElementById('clave').value = '';
+    document.getElementById('resultado').value = '';
+    ocultarAlerta();
+    }
+
+    function mostrarAlerta(mensaje, tipo) {
+    const alert = document.getElementById('alert');
+    alert.textContent = mensaje;
+    alert.className = 'alert alert-' + tipo;
+    alert.style.display = 'block';
+
+    setTimeout(() => {
+    ocultarAlerta();
+    }, 5000);
+    }
+
+    function ocultarAlerta() {
+    const alert = document.getElementById('alert');
+    alert.style.display = 'none';
+    }
+
+    // Inicializar información
+    actualizarInfo();
+    </script>
+</body>
+</html>
